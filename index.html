@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Séance Photo de Noël — Flyer</title>
+  <style>
+    :root{
+      --accent: rgba(255, 255, 255, 0.95);
+      --overlay: rgba(0,0,0,0.35);
+      --glass: rgba(255,255,255,0.12);
+      --max-width: 1000px;
+      --padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:url('https://www.katebackdrop.fr/cdn/shop/files/BH1056413D.jpg?v=1757466600&width=700') no-repeat center center fixed;
+      background-size:cover;
+      padding:40px 20px;
+    }
+
+    /* Overlay sur le body */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:rgba(0,0,0,0.4);
+      z-index:-1;
+    }
+
+    /* Étoiles scintillantes avec forme en croix */
+    .star{
+      position:absolute;
+      width:2px;
+      height:2px;
+      background:white;
+      border-radius:50%;
+      box-shadow:0 0 6px 2px rgba(255,255,255,0.8);
+      opacity:0.9;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+    .star::before, .star::after{
+      content:"";
+      position:absolute;
+      background:white;
+      border-radius:2px;
+    }
+    .star::before{
+      width:10px;
+      height:2px;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      opacity:0.8;
+    }
+    .star::after{
+      width:2px;
+      height:10px;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      opacity:0.8;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:0.3; transform:scale(0.8)}
+      50%{opacity:1; transform:scale(1.3)}
+    }
+
+    /* Carte centrale */
+    .flyer{
+      width:100%;
+      max-width:var(--max-width);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 12px 40px rgba(20, 20, 30, 0.856);
+      position:relative;
+      background:#00000000;
+    }
+
+    /* Image de fond section hero */
+    .hero{
+      background-image: url('/mnt/data/99ff8608-b720-4786-b0e0-f7a86b88bc41.jfif');
+      background-size:cover;
+      background-position:center;
+      min-height:420px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* Superposition sombre pour lisibilité */
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 80%);
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      width:100%;
+      padding:40px var(--padding);
+      color:var(--accent);
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+    }
+
+    h1{
+      margin:0;
+      font-size:36px;
+      letter-spacing:1px;
+      text-shadow:0 6px 18px rgba(0,0,0,0.6);
+      font-weight:700;
+    }
+    p.lead{
+      margin:0;
+      font-size:18px;
+      opacity:0.95;
+    }
+
+    .card-details{
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      border-radius:12px;
+      padding:18px;
+      width:min(820px, 92%);
+      margin-top:18px;
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      backdrop-filter: blur(6px) saturate(120%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .left, .right{display:flex;flex-direction:column;gap:8px}
+    .meta{font-size:14px; color:rgba(255, 255, 255, 0.589)}
+    .price{font-weight:700; font-size:22px}
+
+    .cta{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    }
+    .btn-primary{background:#199137cc;color:#2b2b2b}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.8);color:var(--accent)}
+
+    /* Bas de page pour infos détaillées */
+    .details{
+      padding:22px var(--padding);
+      background:linear-gradient(180deg, #ffffff 0%, #f7f8fa00 100%);
+      color:#222;
+      display:flex;
+      gap:24px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+
+    .details .col{flex:1; min-width:220px}
+    .small{font-size:13px;color:#555}
+
+    @media (max-width:720px){
+      h1{font-size:28px}
+      .card-details{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <article class="flyer" role="main">
+    <section class="hero" aria-label="Photo de fond décoration Noël">
+
+        <div style="text-align:center; margin-bottom:20px;">
+        <h2 style="color:white;">Aperçu du fond utilisé :</h2>
+        <img src="https://www.katebackdrop.fr/cdn/shop/files/BH1056413D.jpg?v=1757466600&width=700" 
+            alt="Fond décor Noël" 
+            style="max-width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.5);">
+        </div>
+
+
+
+      <div class="content">
+        <h1>Séance Photo de Noël</h1>
+        <p class="lead">🎄 Offrez un souvenir féérique de Noël 🎅</p>
+
+        <div class="card-details" role="region" aria-label="Détails de la séance">
+          <div class="left">
+            <div class="meta">📍 Lieu : <strong id="lieu">106 Rue des Frères Caron, Divion</strong></div>
+            <div class="meta">📅 Dates : <strong id="dates">De Novembre a Décembre</strong></div>
+            <div class="meta">⏱ Durée : <strong id="duree">20–40 min</strong></div>
+          </div>
+
+          <div class="right" style="align-items:flex-end">
+            <div class="price">Offres : <span id="prix">60€</span></div>
+            <div class="meta">Inclues : photos sur galerie privé</div>
+          </div>
+        </div>
+
+        <div class="cta">
+        <a class="btn btn-primary" href="tel:+33665715209" id="tel">Réserver : 06 65 71 52 09</a>
+        <a class="btn btn-outline" 
+            href="mailto:cindy.jo@hotmail.fr?subject=Réservation%20Séance%20Photo%20Noël&body=Bonjour,%0AJe souhaite réserver une séance photo de Noël.%0A%0AMerci." 
+            id="mail">
+            cindy.jo@hotmail.fr
+        </a>
+        </div>
+    </section>
+
+    <section class="details">
+      <div class="col">
+        <h3>Infos pratiques</h3>
+        <p class="small">Possibilité d'offrir la séance en bon cadeau.</p>
+      </div>
+      <div class="col">
+        <h3>Contact</h3>
+        <p class="small">Téléphone : <strong id="phone-bottom">06 65 71 52 09</strong><br/>Mail : <strong id="email-bottom">cindy.jo@hotmail.fr</strong><br/>Facebook : <strong>C&B Photographie</strong></p>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const data = {
+      studio: "C&B Photographie",
+      lieu: "106 Rue des Frères Caron, Divion",
+      dates: "Novembre / Décembre 2025",
+      duree: "30 min",
+      prix: "60€",
+      tel: "+33665715209",
+      mail: "cindy.jo@hotmail.fr",
+      insta: "C&B Photographie"
+    }
+    document.querySelector('h1').textContent = data.studio + ' — Arche de Noël';
+    document.getElementById('lieu').textContent = data.lieu;
+    document.getElementById('dates').textContent = data.dates;
+    document.getElementById('duree').textContent = data.duree;
+    document.getElementById('prix').textContent = data.prix;
+    document.getElementById('tel').href = 'tel:' + data.tel;
+    document.getElementById('tel').textContent = 'Réserver : ' + data.tel;
+    document.getElementById('mail').href = 'mailto:' + data.mail + '?subject=Réservation%20Séance%20Photo%20Noël&body=Bonjour,%0AJe%20souhaite%20réserver%20une%20séance%20photo%20de%20Noël.%0A%0AMerci.';
+    document.getElementById('mail').textContent = data.mail;
+    document.getElementById('phone-bottom').textContent = data.tel;
+    document.getElementById('email-bottom').textContent = data.mail;
+    // Génération des étoiles
+    const starContainer = document.getElementById('stars');
+    for(let i=0;i<40;i++){
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random()*100 + 'vh';
+      star.style.left = Math.random()*100 + 'vw';
+      star.style.animationDuration = (1.5 + Math.random()*2) + 's';
+      starContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>
